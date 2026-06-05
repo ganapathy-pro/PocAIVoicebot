@@ -73,6 +73,6 @@ Response:
 ## Troubleshooting
 
 - **CUDA error**: set `WHISPER_DEVICE=cpu` and `WHISPER_COMPUTE_TYPE=int8` in `.env`
-- **ffmpeg not found**: reinstall ffmpeg and restart terminal
+- **ffmpeg not found**: rerun `.\setup-acer.ps1` in a **new** PowerShell window after winget install; script saves `FFMPEG_BIN` in `.env`
 - **Mac cannot reach backend**: check Windows firewall, same WiFi, `curl http://<acer-ip>:8000/health`
 - **Ollama timeout**: ensure Ollama is running; try `ollama run qwen2.5:7b hello`

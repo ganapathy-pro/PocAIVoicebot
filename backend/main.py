@@ -18,6 +18,7 @@ DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", "qwen2.5:7b")
 WHISPER_MODEL = os.getenv("WHISPER_MODEL", "large-v3")
 WHISPER_DEVICE = os.getenv("WHISPER_DEVICE", "cuda")
 WHISPER_COMPUTE_TYPE = os.getenv("WHISPER_COMPUTE_TYPE", "float16")
+FFMPEG_BIN = os.getenv("FFMPEG_BIN", "ffmpeg")
 ENABLE_TTS = os.getenv("ENABLE_TTS", "true").lower() == "true"
 TTS_VOICE = os.getenv("TTS_VOICE", "en-US-AriaNeural")
 
@@ -38,8 +39,9 @@ whisper = WhisperModel(
 
 
 def webm_to_wav(src: Path, dst: Path) -> None:
+    ffmpeg_cmd = FFMPEG_BIN if FFMPEG_BIN else "ffmpeg"
     subprocess.run(
-        ["ffmpeg", "-y", "-i", str(src), "-ar", "16000", "-ac", "1", str(dst)],
+        [ffmpeg_cmd, "-y", "-i", str(src), "-ar", "16000", "-ac", "1", str(dst)],
         check=True,
         capture_output=True,
     )
