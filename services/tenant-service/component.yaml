@@ -1,0 +1,18 @@
+id: apex.tenant
+version: 10.1.0
+name: Tenant & Platform Component
+type: BUSINESS
+dependencies: []
+schemas:
+  - platform
+storedProcedures:
+  - platform.sp_seed_demo
+  - platform.sp_set_tenant_context
+hooks: []
+configuration:
+  - key: platform.version
+    scope: GLOBAL
+    default: "10.1.0"
+  - key: tenant.default-tier
+    scope: TENANT
+    default: professional

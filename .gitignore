@@ -1,9 +1,38 @@
+# Node / frontend
 node_modules/
 dist/
 .env
 .env.local
-backend/.env
-backend/.venv/
+
+# Python (legacy ai-service / reinsurance-backend)
 __pycache__/
 *.pyc
+.venv/
+backend/.venv/
+reinsurance-backend/.venv/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+.hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Logs & local data
+*.log
+apex_pg_data/
+
+# Secrets — never commit
+.env.production
+**/credentials.json
+**/*secret*

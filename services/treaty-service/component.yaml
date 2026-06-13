@@ -1,0 +1,23 @@
+id: apex.treaty
+version: 10.1.0
+name: Treaty Management Component
+type: BUSINESS
+dependencies:
+  - apex.tenant
+  - apex.master-data
+  - apex.workflow
+schemas:
+  - treaty
+storedProcedures:
+  - treaty.sp_validate_treaty
+  - treaty.sp_activate_treaty
+hooks:
+  - treaty.before-validate
+  - treaty.after-activate
+configuration:
+  - key: treaty.reference.pattern
+    scope: TENANT
+    default: "{COMPANY}/{TYPE}/{LOB}/{YEAR}"
+  - key: treaty.activation.requires-checker
+    scope: TENANT
+    default: "true"

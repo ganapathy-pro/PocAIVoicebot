@@ -1,0 +1,12 @@
+id: apex.master-data
+version: 10.1.0
+name: Master Data Component
+type: BUSINESS
+dependencies:
+  - apex.tenant
+schemas:
+  - master
+configuration:
+  - key: master.reinsurer.code.pattern
+    scope: TENANT
+    default: "{CODE}"

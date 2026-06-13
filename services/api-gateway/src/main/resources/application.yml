@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://127.0.0.1:5173"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: tenant-service
+          uri: ${TENANT_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/tenant/**,/api/health,/api/version
+          filters:
+            - RewritePath=/api/(?<segment>.*), /${segment}
+        - id: master-data-service
+          uri: ${MASTER_DATA_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/master/**
+          filters:
+            - RewritePath=/api/master/(?<segment>.*), /master/${segment}
+        - id: treaty-service
+          uri: ${TREATY_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/treaties/**
+          filters:
+            - RewritePath=/api/treaties/(?<segment>.*), /treaties/${segment}
+        - id: treaty-service-list
+          uri: ${TREATY_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/treaties
+          filters:
+            - RewritePath=/api/treaties, /treaties
+        - id: workflow-service
+          uri: ${WORKFLOW_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/workflow/**
+          filters:
+            - RewritePath=/api/workflow/(?<segment>.*), /workflow/${segment}
+        - id: tenant-service-root
+          uri: ${TENANT_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/health,/version,/tenant/**
+      default-filters:
+        - AddResponseHeader=X-APEX-Gateway, api-gateway
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,282 @@
+.pa-app {
+  display: flex;
+  min-height: calc(100vh - 57px);
+  background: #0f1419;
+  color: #e2e8f0;
+}
+
+.pa-sidebar {
+  width: 240px;
+  border-right: 1px solid rgba(148, 163, 184, 0.15);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  background: #111827;
+}
+
+.pa-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 8px;
+}
+
+.pa-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #059669;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.pa-brand span {
+  display: block;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.pa-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.pa-nav-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  padding: 12px 8px 4px;
+}
+
+.pa-nav-item {
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.pa-nav-item.active,
+.pa-nav-item:not(:disabled):hover {
+  background: rgba(5, 150, 105, 0.15);
+  color: #d1fae5;
+}
+
+.pa-nav-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pa-api-status {
+  font-size: 0.75rem;
+  padding: 8px;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+.pa-api-status.ok {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.pa-api-status.err {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.pa-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pa-topbar {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pa-topbar h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.pa-badge {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pa-content {
+  padding: 20px 24px;
+  overflow: auto;
+}
+
+.pa-page {
+  max-width: 1200px;
+}
+
+.pa-toolbar {
+  margin-bottom: 16px;
+}
+
+.pa-search {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.pa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.pa-table th,
+.pa-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.pa-table th {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.pa-btn {
+  border: 1px solid #0ea5e9;
+  background: rgba(14, 165, 233, 0.15);
+  color: #e0f2fe;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.pa-btn.ghost {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: transparent;
+  color: #cbd5e1;
+}
+
+.pa-status {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.pa-muted {
+  color: #94a3b8;
+}
+
+.pa-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pa-detail-header h2 {
+  margin: 0;
+  flex: 1;
+}
+
+.pa-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pa-tabs button {
+  border: none;
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pa-tabs button.active {
+  background: rgba(5, 150, 105, 0.2);
+  color: #6ee7b7;
+}
+
+.pa-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.pa-card {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.pa-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.pa-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.pa-ri-panel {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.pa-hint {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0 0 16px;
+}
+
+.pa-form-table th {
+  text-align: left;
+  padding: 8px 16px 8px 0;
+  color: #94a3b8;
+  font-weight: 500;
+  width: 180px;
+}
+
+.pa-form-table td {
+  padding: 8px 0;
+}
+
+.pa-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}

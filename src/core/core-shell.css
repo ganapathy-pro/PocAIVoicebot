@@ -1,0 +1,115 @@
+.apex-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a0e17;
+}
+
+.apex-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(180deg, #0f172a 0%, #0a0e17 100%);
+  flex-wrap: wrap;
+}
+
+.apex-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.apex-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0a0e17;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.apex-brand strong {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.apex-brand span {
+  display: block;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.apex-modules {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.apex-module-btn {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.6);
+  color: #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.apex-module-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.apex-module-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: #f59e0b;
+  color: #fef3c7;
+}
+
+.apex-meta {
+  margin-left: auto;
+}
+
+.apex-edition {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.4);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.apex-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.apex-assistant {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.apex-assistant-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.apex-assistant-header p {
+  margin: 0 0 20px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.app-mode-switch {
+  display: none;
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  id="Definitions_TreatyApproval"
+                  targetNamespace="http://apexfsai.com/bpmn">
+  <bpmn:process id="treaty-approval" name="Treaty Approval" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_Submit" name="Submitted">
+      <bpmn:outgoing>Flow_ToValidate</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Task_Validate" name="Validate Treaty">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="validate-treaty" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToValidate</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToReview</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_Reviewer" name="Reviewer Approval">
+      <bpmn:extensionElements>
+        <zeebe:assignmentDefinition assignee="ri-reviewer" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToReview</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToApprove</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Approver" name="Approver Activation">
+      <bpmn:extensionElements>
+        <zeebe:assignmentDefinition assignee="ri-approver" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToApprove</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToActivate</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_Activate" name="Activate Treaty">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="activate-treaty" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_ToActivate</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_Activated" name="Activated">
+      <bpmn:incoming>Flow_ToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_ToValidate" sourceRef="StartEvent_Submit" targetRef="Task_Validate" />
+    <bpmn:sequenceFlow id="Flow_ToReview" sourceRef="Task_Validate" targetRef="Task_Reviewer" />
+    <bpmn:sequenceFlow id="Flow_ToApprove" sourceRef="Task_Reviewer" targetRef="Task_Approver" />
+    <bpmn:sequenceFlow id="Flow_ToActivate" sourceRef="Task_Approver" targetRef="Task_Activate" />
+    <bpmn:sequenceFlow id="Flow_ToEnd" sourceRef="Task_Activate" targetRef="EndEvent_Activated" />
+  </bpmn:process>
+</bpmn:definitions>

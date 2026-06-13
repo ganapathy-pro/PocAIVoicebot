@@ -1,0 +1,11 @@
+id: apex.workflow
+version: 10.1.0
+name: Workflow Orchestration Component
+type: TECHNICAL
+dependencies:
+  - apex.tenant
+  - apex.treaty
+schemas:
+  - workflow
+processes:
+  - treaty-approval
