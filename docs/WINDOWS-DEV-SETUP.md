@@ -24,7 +24,7 @@ git remote -v
 Current remote (from your repo):
 
 ```
-https://github.com/ganapathy-pro/PocAIVoicebot.git
+https://github.com/ganapathy-pro/APEX-FS-AI.git
 ```
 
 You can keep this repo and rename it on GitHub later to **APEX-FS-AI**, or create a new repo (see Part 1B).
@@ -108,7 +108,7 @@ Use a **local folder**, not OneDrive/Dropbox sync:
 ```powershell
 mkdir C:\dev
 cd C:\dev
-git clone https://github.com/ganapathy-pro/PocAIVoicebot.git APEX-FS-AI
+git clone https://github.com/ganapathy-pro/APEX-FS-AI.git APEX-FS-AI
 cd APEX-FS-AI
 ```
 
